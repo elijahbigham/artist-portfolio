@@ -17,11 +17,7 @@ export default function WorkGrid({
       className={`work-grid ${categoryClassNames && categoryClassNames.join(" ")} ${linkProjects ? "link-projects" : ""}`}
     >
       {works.map((work) => (
-        <Work
-          key={work.title}
-          work={work}
-          project={linkProjects ? work.project : undefined}
-        />
+        <Work key={work.title} work={work} />
       ))}
     </div>
   );

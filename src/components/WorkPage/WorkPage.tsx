@@ -15,11 +15,8 @@ export default function WorkPage({
     : worksData;
   return (
     <WorkGrid
-      works={worksDataFiltered.filter(
-        (work) => !work.project || work.project.cover,
-      )}
+      works={worksDataFiltered}
       categoryClassNames={categories?.map(({ value }) => value) ?? []}
-      linkProjects={worksDataFiltered.some((work) => work.project)}
     />
   );
 }

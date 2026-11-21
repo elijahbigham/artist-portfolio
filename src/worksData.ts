@@ -3,6 +3,8 @@ export type Size = "large" | "medium" | "small";
 export interface Project {
   slug: string;
   title: string;
+  works: Work[];
+  cover: string;
 }
 
 export interface Work {
@@ -10,7 +12,6 @@ export interface Work {
   slug: string;
   tags: string[];
   images: Partial<Record<Size, string>>;
-  project?: Project & { cover?: boolean };
 }
 
 const work = (
@@ -19,7 +20,6 @@ const work = (
   tags: string[],
   ext: "jpg" | "png" = "jpg",
   sizes: Size[] = ["large", "medium", "small"],
-  project?: Work["project"],
 ): Work => ({
   title,
   slug,
@@ -27,7 +27,6 @@ const work = (
   images: Object.fromEntries(
     sizes.map((size) => [size, `/works/${slug}/${slug}-${size}.${ext}`]),
   ),
-  project: project ?? undefined,
 });
 
 const GD = ["graphic-design"];
@@ -38,26 +37,118 @@ const L: Size[] = ["large"];
 const S: Size[] = ["small"];
 const LMS: Size[] = ["large", "medium", "small"];
 
-const filmPosters: Project = { slug: "film-posters", title: "Film Posters" };
-const patterns: Project = { slug: "patterns", title: "Patterns" };
-const bread: Project = {
-  slug: "bread",
-  title: "Columbia County Bread & Granola",
-};
-const otherWork: Project = { slug: "other-work", title: "Other Work" };
-const bonMarche: Project = { slug: "bon-marche", title: "Bon Marché" };
-const iluma: Project = { slug: "iluma", title: "Iluma Learning" };
-
+const octopusPoster = work(
+  "the-octopus-poster",
+  '"The Octopus" Poster',
+  GD,
+  "jpg",
+  LS,
+);
+const flaxGranola = work("flax-granola", "Flax Granola", GD, "jpg", LS);
+const breadTestimonial = work(
+  "bread-testimonial",
+  "Bread Testimonial",
+  GD,
+  "jpg",
+  LMS,
+);
+const astoriaPoster = work("astoria-poster", "Astoria Poster", GD, "jpg", LMS);
+const beetleParty = work("beetle-party", "Beetle Party", CI, "png", LS);
+const allIsWellPoster = work(
+  "all-is-well-poster",
+  '"All is Well" Poster',
+  GD,
+  "jpg",
+  LS,
+);
+const granolaLabel = work("granola-label", "Granola Label", GD, "png", LMS);
+const allIsWellPosterAlt = work(
+  "all-is-well-poster-alt",
+  '"All is Well" Poster, Alternate Version',
+  GD,
+  "jpg",
+  LS,
+);
+const lightstreetPoster = work(
+  "lightstreet-poster",
+  '"Lightstreet" Poster',
+  GD,
+  "png",
+  LS,
+);
+const noPetsPoster = work("no-pets-poster", '"No Pets" Poster', GD, "png", LMS);
+const bdayInfo = work("bday-info", "Bon Marché Form", GD, "jpg", LMS);
+const iluma = work("iluma", "Iluma", GD, "jpg", LMS);
+const panericaPoster = work(
+  "panerica-poster",
+  '"Panerica" Poster',
+  GD,
+  "png",
+  LS,
+);
+const webDevelopment = work("web-development", "Web Development", GD, "png", S);
+const seashellPattern = work(
+  "seashell-pattern",
+  "Seashell Pattern",
+  CI,
+  "jpg",
+  LMS,
+);
+const christmasOrnaments = work(
+  "christmas-ornaments",
+  "Christmas Ornaments",
+  CI,
+  "jpg",
+  LMS,
+);
+const coralPattern = work("coral-pattern", "Coral Pattern", CI, "jpg", LMS);
+const colorfulFishPattern = work(
+  "colorful-fish-pattern",
+  "Colorful Fish Pattern",
+  CI,
+  "jpg",
+  LMS,
+);
+const flaxGranolaInfographic = work(
+  "flax-granola-infographic",
+  "Flax Granola Infographic",
+  GD,
+  "jpg",
+  LMS,
+);
+const flyrodCover = work(
+  "flyrod-cover",
+  "Flyrod Cover",
+  ["graphic-design", "childrens-illustration"],
+  "jpg",
+  LMS,
+);
+const goingGreenWithConstantine = work(
+  "going-green-with-constantine",
+  "Going Green with Constantine",
+  CI,
+  "jpg",
+  LMS,
+);
+const junkFoodPattern = work(
+  "junk-food-pattern",
+  "Junk Food Pattern",
+  CI,
+  "jpg",
+  LS,
+);
+const pinkFloralPattern = work(
+  "pink-floral-pattern",
+  "Pink Floral Pattern",
+  CI,
+  "jpg",
+  LMS,
+);
 const worksData: Work[] = [
   work("highway-vape", "Smoke Break", FA),
-  work("the-octopus-poster", '"The Octopus" Poster', GD, "jpg", LS, {
-    ...filmPosters,
-    cover: true,
-  }),
-  work("ocean-creatures-pattern", "Ocean Creatures Pattern", CI, "jpg", LMS, {
-    ...patterns,
-    cover: true,
-  }),
+  work("pumpkin", "Pumpkin", FA, "jpg", L),
+  octopusPoster,
+  work("ocean-creatures-pattern", "Ocean Creatures Pattern", CI, "jpg", LMS),
   work("flyrod-rainbow-trout", "Rainbow Trout", CI),
   work("street", "Street Scene", CI),
   work("millionaire-shortbread", "Millionaire Shortbread", CI),
@@ -77,90 +168,45 @@ const worksData: Work[] = [
     "jpg",
     LS,
   ),
-  work("flax-granola", "Flax Granola", GD, "jpg", LS, bread),
+  flaxGranola,
   work("tarantula", "Tarantula", FA, "png"),
   work("austen-puzzle", "Austen Puzzle", CI),
   work("astoria-park", "Astoria Park", CI),
   work("sunhead", "Sunhead", CI, "jpg", LS),
-  work("astoria-poster", "Astoria Poster", GD, "jpg", LMS, otherWork),
+  astoriaPoster,
   work("angel", "Angel", ["childrens-illustration", "fine-arts"], "png", LS),
-  work("cento", "Cento", FA, "png", LS),
   work("little-women", "Little Women", CI, "jpg", LS),
   work("self-portrait-kitchen", "Self Portrait, Kitchen", FA),
   work("industrial-street", "Industrial Street", CI, "png"),
   work("ouija", "Ouija", CI, "png"),
   work("egg-ham-and-chips", "Egg, Ham, and Chips", CI),
   work("self-portrait", "Self Portrait", FA, "jpg", LS),
-  work("beetle-party", "Beetle Party", CI, "png", LS, patterns),
+  beetleParty,
   work("irish-stew", "Irish Stew", CI),
-  work("bread-testimonial", "Bread Testimonial", GD, "jpg", LMS, {
-    ...bread,
-    cover: true,
-  }),
-  work("granola-label", "Granola Label", GD, "png", LMS, bread),
-  work(
-    "all-is-well-poster",
-    '"All is Well" Poster',
-    GD,
-    "jpg",
-    LS,
-    filmPosters,
-  ),
-  work(
-    "all-is-well-poster-alt",
-    '"All is Well" Poster, Alternate Version',
-    GD,
-    "jpg",
-    LS,
-    filmPosters,
-  ),
-  work(
-    "lightstreet-poster",
-    '"Lightstreet" Poster',
-    GD,
-    "png",
-    LS,
-    filmPosters,
-  ),
-  work("no-pets-poster", '"No Pets" Poster', GD, "png", LMS, filmPosters),
-  work("bday-info", "Bon Marché Form", GD, "jpg", LMS, {
-    ...bonMarche,
-    cover: true,
-  }),
-  work("iluma", "Iluma", GD, "jpg", LMS, iluma),
-  work("panerica-poster", '"Panerica" Poster', GD, "png", LS, filmPosters),
-  work("web-development", "Web Development", GD, "png", S, {
-    ...otherWork,
-    cover: true,
-  }),
-  work("seashell-pattern", "Seashell Pattern", CI, "jpg", LMS, patterns),
+  breadTestimonial,
+  granolaLabel,
+  allIsWellPoster,
+  allIsWellPosterAlt,
+  lightstreetPoster,
+  noPetsPoster,
+  bdayInfo,
+  iluma,
+  panericaPoster,
+  webDevelopment,
+  seashellPattern,
   work("battleship", "Battleship", CI),
   work("central-park", "Central Park", CI),
-  work("christmas-ornaments", "Christmas Ornaments", CI, "jpg", LMS, patterns),
+  christmasOrnaments,
   work("constantine", "Constantine", CI),
-  work("coral-pattern", "Coral Pattern", CI, "jpg", LMS, patterns),
-  work(
-    "colorful-fish-pattern",
-    "Colorful Fish Pattern",
-    CI,
-    "jpg",
-    LMS,
-    patterns,
-  ),
-  work(
-    "flax-granola-infographic",
-    "Flax Granola Infographic",
-    GD,
-    "jpg",
-    LMS,
-    bread,
-  ),
-  work("flyrod-cover", "Flyrod Cover", CI),
+  coralPattern,
+  colorfulFishPattern,
+  flaxGranolaInfographic,
+  flyrodCover,
   work("girl-and-dog-soccer", "Girl and Dog Playing Soccer", CI, "jpg", L),
   work("girls-running", "Girls Running", CI),
-  work("going-green-with-constantine", "Going Green with Constantine", CI),
+  goingGreenWithConstantine,
   work("haunted-interior", "Haunted Interior", CI, "jpg", L),
-  work("junk-food-pattern", "Junk Food Pattern", CI, "jpg", LS, patterns),
+  junkFoodPattern,
   work("octopus-builder", "Octopus Builder", CI),
   work("pig-and-pumpkins", "Pig and Pumpkins", CI, "png", L),
   work(
@@ -171,7 +217,7 @@ const worksData: Work[] = [
     L,
   ),
   work("pig-in-vegetable-garden", "Pig in Vegetable Garden", CI, "png"),
-  work("pink-floral-pattern", "Pink Floral Pattern", CI, "jpg", LS, patterns),
+  pinkFloralPattern,
   work("submarine-coral-reef", "Submarine Coral Reef", CI, "jpg", LS),
   work("toy-robot-bookshelf", "Toy Robot Bookshelf", CI),
   work("underwater-diver", "Underwater Diver", CI),
@@ -180,9 +226,10 @@ const worksData: Work[] = [
   work("ashes-comic", "Ashes Comic", FA, "png", L),
   work("dilbert-tattoo", "Dilbert Tattoo", FA, "png", L),
   work("hot-dog-woman", "Hot Dog Woman", FA, "png", L),
-  work("ireland-map", "Ireland Map", FA, "png", L),
+  work("ireland-map", "Ireland Map", CI, "png", L),
   work("mr-scribble-cover", "Mr. Scribble Cover", FA, "jpg", L),
   work("pool-man", "Pool Man", FA, "png", L),
+  work("cento", "Cento", FA, "png", LS),
 ];
 
 export default worksData;
@@ -201,4 +248,87 @@ export const categories = [
   { label: "Graphic Design", value: "graphic-design" },
   { label: "Children's Illustration", value: "childrens-illustration" },
   { label: "Fine Arts", value: "fine-arts" },
+];
+
+const filmPosters: Project = {
+  slug: "film-posters",
+  title: "Film Posters",
+  works: [
+    octopusPoster,
+    allIsWellPosterAlt,
+    lightstreetPoster,
+    noPetsPoster,
+    panericaPoster,
+  ],
+  cover:
+    allIsWellPoster.images?.small ||
+    allIsWellPoster.images?.medium ||
+    allIsWellPoster.images?.large ||
+    "",
+};
+const patterns: Project = {
+  slug: "patterns",
+  title: "Patterns",
+  works: [
+    seashellPattern,
+    beetleParty,
+    christmasOrnaments,
+    coralPattern,
+    colorfulFishPattern,
+    junkFoodPattern,
+    pinkFloralPattern,
+  ],
+  cover:
+    beetleParty.images?.small ||
+    beetleParty.images?.medium ||
+    beetleParty.images?.large ||
+    "",
+};
+const bread: Project = {
+  slug: "bread",
+  title: "Columbia County Bread & Granola",
+  works: [flaxGranola, breadTestimonial, flaxGranolaInfographic, granolaLabel],
+  cover:
+    breadTestimonial.images.small ||
+    breadTestimonial.images.medium ||
+    breadTestimonial.images.large ||
+    "",
+};
+const otherWork: Project = {
+  slug: "other-work",
+  title: "Other Work",
+  works: [iluma, webDevelopment, astoriaPoster],
+  cover:
+    webDevelopment.images?.small ||
+    webDevelopment.images?.medium ||
+    webDevelopment.images?.large ||
+    "",
+};
+const bonMarche: Project = {
+  slug: "bon-marche",
+  title: "Bon Marché",
+  works: [bdayInfo],
+  cover:
+    bdayInfo.images?.small ||
+    bdayInfo.images?.medium ||
+    bdayInfo.images?.large ||
+    "",
+};
+const bookCovers: Project = {
+  slug: "book-covers",
+  title: "Book Covers",
+  works: [flyrodCover, goingGreenWithConstantine],
+  cover:
+    flyrodCover.images?.small ||
+    flyrodCover.images?.medium ||
+    flyrodCover.images?.large ||
+    "",
+};
+export const graphicDesignProjects = [
+  filmPosters,
+  patterns,
+  bread,
+  otherWork,
+  bonMarche,
+  bookCovers,
 ];

@@ -18,7 +18,7 @@ const work = (
   slug: string,
   title: string,
   tags: string[],
-  ext: "jpg" | "png" = "jpg",
+  ext: "jpg" | "png" | "avif" = "jpg",
   sizes: Size[] = ["large", "medium", "small"],
 ): Work => ({
   title,
@@ -34,6 +34,7 @@ const CI = ["childrens-illustration"];
 const FA = ["fine-arts"];
 const LS: Size[] = ["large", "small"];
 const L: Size[] = ["large"];
+const M: Size[] = ["medium"];
 const S: Size[] = ["small"];
 const LMS: Size[] = ["large", "medium", "small"];
 
@@ -78,6 +79,35 @@ const lightstreetPoster = work(
 );
 const noPetsPoster = work("no-pets-poster", '"No Pets" Poster', GD, "png", LMS);
 const bdayInfo = work("bday-info", "Bon Marché Form", GD, "jpg", LMS);
+const bonMarchePostcardBag = work(
+  "bon-marche-postcard-bag",
+  "Bon Marché Postcard Bag",
+  GD,
+  "jpg",
+  M,
+);
+const bonMarchePostcardShoes = work(
+  "bon-marche-postcard-shoes",
+  "Bon Marché Postcard Shoes",
+  GD,
+  "jpg",
+  M,
+);
+const bonMarcheSign = work("bon-marche-sign", "Bon Marché Sign", GD, "jpg", L);
+const bonMarchePostcardBagWordy = work(
+  "bon-marche-postcard-bag-wordy",
+  "Bon Marché Postcard Bag, Wordy Version",
+  GD,
+  "jpg",
+  M,
+);
+const bonMarchePostcardPillow = work(
+  "bon-marche-postcard-pillow",
+  "Bon Marché Postcard Pillow",
+  GD,
+  "jpg",
+  M,
+);
 const iluma = work("iluma", "Iluma", GD, "jpg", LMS);
 const panericaPoster = work(
   "panerica-poster",
@@ -120,8 +150,8 @@ const flyrodCover = work(
   "flyrod-cover",
   "Flyrod Cover",
   ["graphic-design", "childrens-illustration"],
-  "jpg",
-  LMS,
+  "avif",
+  M,
 );
 const goingGreenWithConstantine = work(
   "going-green-with-constantine",
@@ -144,6 +174,15 @@ const pinkFloralPattern = work(
   "jpg",
   LMS,
 );
+const littleWomen = work("little-women", "Little Women", CI, "jpg", LS);
+const pinkAutumnLeavesPumpkins = work(
+  "pig-autumn-leaves-pumpkins",
+  "Pig, Autumn Leaves and Pumpkins",
+  CI,
+  "jpg",
+  L,
+);
+
 const worksData: Work[] = [
   work("highway-vape", "Smoke Break", FA),
   work("pumpkin", "Pumpkin", FA, "jpg", L),
@@ -175,7 +214,7 @@ const worksData: Work[] = [
   work("sunhead", "Sunhead", CI, "jpg", LS),
   astoriaPoster,
   work("angel", "Angel", ["childrens-illustration", "fine-arts"], "png", LS),
-  work("little-women", "Little Women", CI, "jpg", LS),
+  littleWomen,
   work("self-portrait-kitchen", "Self Portrait, Kitchen", FA),
   work("industrial-street", "Industrial Street", CI, "png"),
   work("ouija", "Ouija", CI, "png"),
@@ -209,13 +248,7 @@ const worksData: Work[] = [
   junkFoodPattern,
   work("octopus-builder", "Octopus Builder", CI),
   work("pig-and-pumpkins", "Pig and Pumpkins", CI, "png", L),
-  work(
-    "pig-autumn-leaves-pumpkins",
-    "Pig, Autumn Leaves and Pumpkins",
-    CI,
-    "jpg",
-    L,
-  ),
+  pinkAutumnLeavesPumpkins,
   work("pig-in-vegetable-garden", "Pig in Vegetable Garden", CI, "png"),
   pinkFloralPattern,
   work("submarine-coral-reef", "Submarine Coral Reef", CI, "jpg", LS),
@@ -230,6 +263,11 @@ const worksData: Work[] = [
   work("mr-scribble-cover", "Mr. Scribble Cover", FA, "jpg", L),
   work("pool-man", "Pool Man", FA, "png", L),
   work("cento", "Cento", FA, "png", LS),
+  bonMarchePostcardBag,
+  bonMarchePostcardShoes,
+  bonMarcheSign,
+  bonMarchePostcardPillow,
+  bonMarchePostcardBagWordy,
 ];
 
 export default worksData;
@@ -307,7 +345,14 @@ const otherWork: Project = {
 const bonMarche: Project = {
   slug: "bon-marche",
   title: "Bon Marché",
-  works: [bdayInfo],
+  works: [
+    bonMarchePostcardBagWordy,
+    bdayInfo,
+    bonMarchePostcardPillow,
+    bonMarchePostcardBag,
+    bonMarchePostcardShoes,
+    bonMarcheSign,
+  ],
   cover:
     bdayInfo.images?.small ||
     bdayInfo.images?.medium ||
@@ -317,7 +362,12 @@ const bonMarche: Project = {
 const bookCovers: Project = {
   slug: "book-covers",
   title: "Book Covers",
-  works: [flyrodCover, goingGreenWithConstantine],
+  works: [
+    flyrodCover,
+    goingGreenWithConstantine,
+    littleWomen,
+    pinkAutumnLeavesPumpkins,
+  ],
   cover:
     flyrodCover.images?.small ||
     flyrodCover.images?.medium ||
@@ -326,9 +376,9 @@ const bookCovers: Project = {
 };
 export const graphicDesignProjects = [
   filmPosters,
-  patterns,
+  bookCovers,
   bread,
+  patterns,
   otherWork,
   bonMarche,
-  bookCovers,
 ];

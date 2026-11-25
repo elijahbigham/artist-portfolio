@@ -182,6 +182,37 @@ const pinkAutumnLeavesPumpkins = work(
   "jpg",
   L,
 );
+const flaxGranolaBag = work(
+  "flax-granola-bag",
+  "Flax Granola Bag",
+  GD,
+  "png",
+  L,
+);
+const yaztzeePoster = work("yaztzee-poster", "Yaztzee Poster", GD, "png", L);
+const strangeAnimalPoster = work(
+  "strange-animal-poster",
+  "Strange Animal Poster",
+  GD,
+  "png",
+  L,
+);
+const astoriaSpringfestPoster = work(
+  "astoria-springfest-poster",
+  "Astoria Springfest Poster",
+  GD,
+  "png",
+  L,
+);
+const starfishWine = work("starfish-wine", "Starfish Wine", GD, "png", L);
+const britishTable = work("british-table", "British Table", GD, "png", L);
+const irelandMap = work(
+  "ireland-map",
+  "Ireland Map",
+  ["graphic-design", "children's-illustration"],
+  "png",
+  L,
+);
 
 const worksData: Work[] = [
   work("highway-vape", "Smoke Break", FA),
@@ -251,6 +282,7 @@ const worksData: Work[] = [
   pinkAutumnLeavesPumpkins,
   work("pig-in-vegetable-garden", "Pig in Vegetable Garden", CI, "png"),
   pinkFloralPattern,
+  flaxGranolaBag,
   work("submarine-coral-reef", "Submarine Coral Reef", CI, "jpg", LS),
   work("toy-robot-bookshelf", "Toy Robot Bookshelf", CI),
   work("underwater-diver", "Underwater Diver", CI),
@@ -259,7 +291,6 @@ const worksData: Work[] = [
   work("ashes-comic", "Ashes Comic", FA, "png", L),
   work("dilbert-tattoo", "Dilbert Tattoo", FA, "png", L),
   work("hot-dog-woman", "Hot Dog Woman", FA, "png", L),
-  work("ireland-map", "Ireland Map", CI, "png", L),
   work("mr-scribble-cover", "Mr. Scribble Cover", FA, "jpg", L),
   work("pool-man", "Pool Man", FA, "png", L),
   work("cento", "Cento", FA, "png", LS),
@@ -268,6 +299,10 @@ const worksData: Work[] = [
   bonMarcheSign,
   bonMarchePostcardPillow,
   bonMarchePostcardBagWordy,
+  work("monks", "Monks", CI, "png", L),
+  work("highway", "Highway", FA, "png", L),
+  work("king-and-lady", "King and Lady", CI, "png", L),
+  work("holy-scribe", "Holy Scribe", CI, "png", L),
 ];
 
 export default worksData;
@@ -297,6 +332,8 @@ const filmPosters: Project = {
     lightstreetPoster,
     noPetsPoster,
     panericaPoster,
+    yaztzeePoster,
+    strangeAnimalPoster,
   ],
   cover:
     allIsWellPoster.images?.small ||
@@ -335,7 +372,15 @@ const bread: Project = {
 const otherWork: Project = {
   slug: "other-work",
   title: "Other Work",
-  works: [iluma, webDevelopment, astoriaPoster],
+  works: [
+    iluma,
+    webDevelopment,
+    astoriaPoster,
+    astoriaSpringfestPoster,
+    starfishWine,
+    britishTable,
+    irelandMap,
+  ],
   cover:
     webDevelopment.images?.small ||
     webDevelopment.images?.medium ||

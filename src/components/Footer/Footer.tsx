@@ -1,6 +1,6 @@
 import "./Footer.scss";
 import { NavLink } from "react-router";
-import { categories } from "../../worksData";
+import { portfolioPages } from "../../worksData";
 
 export default function Footer() {
   return (
@@ -9,9 +9,9 @@ export default function Footer() {
         <nav>
           <NavLink to="/">Home</NavLink>
           <NavLink to="/about">About</NavLink>
-          {categories.map((category) => (
-            <NavLink key={category.value} to={`/${category.value}`}>
-              {category.label}
+          {portfolioPages.map((page) => (
+            <NavLink key={page.slug} to={`/${page.slug}`}>
+              {page.label}
             </NavLink>
           ))}
         </nav>

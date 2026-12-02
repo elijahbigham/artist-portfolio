@@ -4,7 +4,7 @@ import About from "./pages/About/About";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import "./App.scss";
-import { categories, categoryItems, projects } from "./worksData";
+import { portfolioPages, projects } from "./worksData";
 import PortfolioPage from "./components/PortfolioPage/PortfolioPage";
 import WorkDetail from "./pages/WorkDetail/WorkDetail";
 
@@ -15,14 +15,14 @@ function App() {
 
       <main className="content-width">
         <Routes>
-          {categories.map((category) => (
+          {portfolioPages.map((page) => (
             <Route
-              key={category.value}
-              path={`/${category.value}`}
+              key={page.slug}
+              path={`/${page.slug}`}
               element={
                 <PortfolioPage
-                  items={categoryItems[category.value]}
-                  layout={category.value === "graphic-design" ? "grid" : "masonry"}
+                  items={page.items}
+                  layout={page.layout}
                 />
               }
             />
@@ -33,7 +33,9 @@ function App() {
             <Route
               key={project.slug}
               path={`/projects/${project.slug}`}
-              element={<PortfolioPage title={project.title} items={project.works} />}
+              element={
+                <PortfolioPage title={project.title} items={project.works} />
+              }
             />
           ))}
           <Route path="/works/:workSlug" element={<WorkDetail />} />

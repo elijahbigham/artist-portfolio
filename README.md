@@ -4,13 +4,17 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Portfolio projects
 
-Define works and projects in `src/worksData.ts`. A project has a unique `slug`,
-title, cover image, and an ordered list of works. Each category's
-`categoryItems` list can contain any combination of projects and individual
-works, in display order. Project covers link to `/projects/<slug>`, where the
-project's works appear; individual works link directly to `/works/<slug>`.
-Works on project pages also link to their own detail pages, which show the
-largest available image.
+Define works, projects, and pages in `src/worksData.ts`. A project has a unique
+`slug`, title, cover image, and an ordered list of works. Each page in
+`portfolioPages` has a slug, label, layout, and ordered `items` list containing
+any combination of projects and individual works. Reference the same work in
+multiple pages or projects when needed. The home page uses the Fine Arts page.
+
+Project covers link to `/projects/<slug>`, where the project's works appear;
+individual works link directly to `/works/<slug>`. Works on project pages also
+link to their own detail pages, which show the largest available image. The
+`unlistedWorks` list preserves detail URLs for works not displayed on any page
+or in a project.
 
 `PortfolioPage` accepts an `items` list, an optional title, and either a
 `masonry` (default) or `grid` layout. Work thumbnails use the smallest

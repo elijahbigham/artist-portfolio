@@ -1,10 +1,11 @@
 import "./Home.scss";
-import WorkPage from "../../components/WorkPage/WorkPage";
+import PortfolioPage from "../../components/PortfolioPage/PortfolioPage";
+import { categoryItems } from "../../worksData";
 
 export default function HomePage() {
   return (
     <>
-      <WorkPage categories={[{ value: "fine-arts", label: "Fine Arts" }]} />
+      <PortfolioPage items={categoryItems["fine-arts"]} />
     </>
   );
 }

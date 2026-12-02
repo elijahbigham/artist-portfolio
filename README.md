@@ -4,16 +4,17 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Portfolio projects
 
-Works can be grouped into a project in `src/worksData.ts`. Define a shared
-project with a unique URL `slug` and display `title`, and pass it to each
-member's `work()` call. Mark exactly one member as the cover by passing
-`{ ...project, cover: true }`. All members retain their category tags, but only
-the cover appears in the home and category grids. The cover links to
-`/projects/<slug>`, where all members, including the cover, appear.
-Other grid items and items on a project page link to `/works/<slug>`, which
-shows the work's largest available image.
-Grid images use the smallest available version (small, then medium, then
-large) at every viewport size.
+Define works and projects in `src/worksData.ts`. A project has a unique `slug`,
+title, cover image, and an ordered list of works. Each category's
+`categoryItems` list can contain any combination of projects and individual
+works, in display order. Project covers link to `/projects/<slug>`, where the
+project's works appear; individual works link directly to `/works/<slug>`.
+Works on project pages also link to their own detail pages, which show the
+largest available image.
+
+`PortfolioPage` accepts an `items` list, an optional title, and either a
+`masonry` (default) or `grid` layout. Work thumbnails use the smallest
+available image (small, then medium, then large).
 
 The root `vercel.json` rewrites direct requests to the app so React Router can
 handle category, project, and work URLs.

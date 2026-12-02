@@ -14,6 +14,8 @@ export interface Work {
   images: Partial<Record<Size, string>>;
 }
 
+export type PortfolioItem = Project | Work;
+
 const work = (
   slug: string,
   title: string,
@@ -369,24 +371,6 @@ const bread: Project = {
     breadTestimonial.images.large ||
     "",
 };
-const otherWork: Project = {
-  slug: "other-work",
-  title: "Other Work",
-  works: [
-    iluma,
-    webDevelopment,
-    astoriaPoster,
-    astoriaSpringfestPoster,
-    starfishWine,
-    britishTable,
-    irelandMap,
-  ],
-  cover:
-    webDevelopment.images?.small ||
-    webDevelopment.images?.medium ||
-    webDevelopment.images?.large ||
-    "",
-};
 const bonMarche: Project = {
   slug: "bon-marche",
   title: "Bon Marché",
@@ -419,11 +403,42 @@ const bookCovers: Project = {
     flyrodCover.images?.large ||
     "",
 };
-export const graphicDesignProjects = [
+const graphicDesignItems: PortfolioItem[] = [
   filmPosters,
   bookCovers,
   bread,
   patterns,
-  otherWork,
   bonMarche,
+  iluma,
+  webDevelopment,
+  astoriaPoster,
+  astoriaSpringfestPoster,
+  starfishWine,
+  britishTable,
+  irelandMap,
 ];
+
+export const categoryItems: Record<string, PortfolioItem[]> = {
+  ...Object.fromEntries(
+    categories.map(({ value }) => [value, worksByCategory.get(value) ?? []]),
+  ),
+  "graphic-design": graphicDesignItems,
+};
+
+export const projects = [
+  ...new Map(
+    Object.values(categoryItems)
+      .flat()
+      .filter((item): item is Project => "works" in item)
+      .map((project) => [project.slug, project]),
+  ).values(),
+];
+
+export const worksBySlug = new Map(
+  [
+    ...worksData,
+    ...Object.values(categoryItems)
+      .flat()
+      .flatMap((item) => ("works" in item ? item.works : [item])),
+  ].map((item) => [item.slug, item]),
+);

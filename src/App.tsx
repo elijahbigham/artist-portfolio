@@ -4,10 +4,8 @@ import About from "./pages/About/About";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import "./App.scss";
-import { categories, graphicDesignProjects } from "./worksData";
-import WorkPage from "./components/WorkPage/WorkPage";
-import ProjectsPage from "./components/ProjectsPage/ProjectsPage";
-import ProjectPage from "./components/ProjectPage/ProjectPage";
+import { categories, categoryItems, projects } from "./worksData";
+import PortfolioPage from "./components/PortfolioPage/PortfolioPage";
 import WorkDetail from "./pages/WorkDetail/WorkDetail";
 
 function App() {
@@ -17,27 +15,25 @@ function App() {
 
       <main className="content-width">
         <Routes>
-          <Route
-            path="/graphic-design"
-            element={<ProjectsPage projects={graphicDesignProjects} />}
-          />
-          {categories.map((category) => {
-            if (category.value === "graphic-design") return null;
-            return (
-              <Route
-                key={category.value}
-                path={`/${category.value}`}
-                element={<WorkPage categories={[category]} />}
-              />
-            );
-          })}
+          {categories.map((category) => (
+            <Route
+              key={category.value}
+              path={`/${category.value}`}
+              element={
+                <PortfolioPage
+                  items={categoryItems[category.value]}
+                  layout={category.value === "graphic-design" ? "grid" : "masonry"}
+                />
+              }
+            />
+          ))}
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          {graphicDesignProjects.map((project) => (
+          {projects.map((project) => (
             <Route
               key={project.slug}
               path={`/projects/${project.slug}`}
-              element={<ProjectPage project={project} />}
+              element={<PortfolioPage title={project.title} items={project.works} />}
             />
           ))}
           <Route path="/works/:workSlug" element={<WorkDetail />} />

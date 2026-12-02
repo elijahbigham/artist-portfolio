@@ -1,10 +1,10 @@
 import { useParams } from "react-router";
-import worksData from "../../worksData";
+import { worksBySlug } from "../../worksData";
 import "./WorkDetail.scss";
 
 export default function WorkDetail() {
   const { workSlug } = useParams();
-  const work = worksData.find((item) => item.slug === workSlug);
+  const work = workSlug ? worksBySlug.get(workSlug) : undefined;
 
   if (!work) {
     return <h1>Work not found</h1>;

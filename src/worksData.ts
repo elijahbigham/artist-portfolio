@@ -54,7 +54,6 @@ const breadTestimonial = work(
   "jpg",
   LMS,
 );
-const astoriaPoster = work("astoria-poster", "Astoria Poster", "jpg", LMS);
 const beetleParty = work("beetle-party", "Beetle Party", "png", LS);
 const allIsWellPoster = work(
   "all-is-well-poster",
@@ -275,7 +274,6 @@ const graphicDesignPage: PortfolioCategoryPage = {
     bonMarche,
     iluma,
     webDevelopment,
-    astoriaPoster,
     astoriaSpringfestPoster,
     starfishWine,
     britishTable,

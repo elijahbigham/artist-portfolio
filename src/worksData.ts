@@ -303,7 +303,6 @@ const childrensIllustrationPage: PortfolioCategoryPage = {
     work("sunhead", "Sunhead", "jpg", LS),
     angel,
     work("star-dress", "Star Dress"),
-
     littleWomen,
     work("industrial-street", "Industrial Street", "png"),
     work("ouija", "Ouija", "png"),
@@ -313,31 +312,21 @@ const childrensIllustrationPage: PortfolioCategoryPage = {
     work("girls-running", "Girls Running"),
     work("octopus-builder", "Octopus Builder"),
     seashellPattern,
-
     work("toy-robot-bookshelf", "Toy Robot Bookshelf"),
-
     scatCatCover,
-
     work("astoria-park", "Astoria Park"),
-
     work("monks", "Monks", "png", L),
     work("constantine", "Constantine"),
-
     coralPattern,
-
     colorfulFishPattern,
     flyrodCover,
-
     work("girl-and-dog-soccer", "Girl and Dog Playing Soccer", "jpg", L),
-
     goingGreenWithConstantine,
     work("haunted-interior", "Haunted Interior", "jpg", L),
     junkFoodPattern,
     work("pig-and-pumpkins", "Pig and Pumpkins", "png", L),
     celloDog,
-
     pinkAutumnLeavesPumpkins,
-
     work("pig-in-vegetable-garden", "Pig in Vegetable Garden", "png"),
     pinkFloralPattern,
     work("submarine-coral-reef", "Submarine Coral Reef", "jpg", LS),

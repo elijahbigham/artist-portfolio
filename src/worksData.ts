@@ -39,7 +39,6 @@ const work = (
 const LS: Size[] = ["large", "small"];
 const L: Size[] = ["large"];
 const M: Size[] = ["medium"];
-const S: Size[] = ["small"];
 const LMS: Size[] = ["large", "medium", "small"];
 
 const octopusPoster = work(

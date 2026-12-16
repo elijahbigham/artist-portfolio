@@ -226,9 +226,9 @@ const bread: Project = {
     flaxGranolaBag,
   ],
   cover:
-    breadTestimonial.images.small ||
-    breadTestimonial.images.medium ||
-    breadTestimonial.images.large ||
+    flaxGranola.images.small ||
+    flaxGranola.images.medium ||
+    flaxGranola.images.large ||
     "",
 };
 const bonMarche: Project = {

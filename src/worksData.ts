@@ -176,6 +176,7 @@ const irelandMap = work("ireland-map", "Ireland Map", "png", L);
 const boloCat = work("bolo-cat", "Cat with Guitar", "png");
 const celloDog = work("cello-dog", "Cello Dog", "jpg", LS);
 const angel = work("angel", "Angel", "png", LS);
+const scatCatCover = work("scat-cat-cover", "Scat Cat Cover", "png", L);
 
 const filmPosters: Project = {
   slug: "film-posters",
@@ -191,9 +192,9 @@ const filmPosters: Project = {
     strangeAnimalPoster,
   ],
   cover:
-    allIsWellPoster.images?.small ||
-    allIsWellPoster.images?.medium ||
-    allIsWellPoster.images?.large ||
+    lightstreetPoster.images?.small ||
+    lightstreetPoster.images?.medium ||
+    lightstreetPoster.images?.large ||
     "",
 };
 const patterns: Project = {
@@ -251,15 +252,16 @@ const bookCovers: Project = {
   slug: "book-covers",
   title: "Book Covers",
   works: [
+    scatCatCover,
     flyrodCover,
     goingGreenWithConstantine,
     littleWomen,
     pinkAutumnLeavesPumpkins,
   ],
   cover:
-    flyrodCover.images?.small ||
-    flyrodCover.images?.medium ||
-    flyrodCover.images?.large ||
+    scatCatCover.images?.small ||
+    scatCatCover.images?.medium ||
+    scatCatCover.images?.large ||
     "",
 };
 export const graphicDesignPage: PortfolioCategoryPage = {
@@ -308,26 +310,34 @@ const childrensIllustrationPage: PortfolioCategoryPage = {
     beetleParty,
     work("irish-stew", "Irish Stew"),
     christmasOrnaments,
-    work("constantine", "Constantine"),
-    work("astoria-park", "Astoria Park"),
+    work("girls-running", "Girls Running"),
+    work("octopus-builder", "Octopus Builder"),
+    seashellPattern,
+
     work("toy-robot-bookshelf", "Toy Robot Bookshelf"),
 
-    coralPattern,
+    scatCatCover,
+
+    work("astoria-park", "Astoria Park"),
+
     work("monks", "Monks", "png", L),
+    work("constantine", "Constantine"),
+
+    coralPattern,
 
     colorfulFishPattern,
     flyrodCover,
 
     work("girl-and-dog-soccer", "Girl and Dog Playing Soccer", "jpg", L),
-    work("girls-running", "Girls Running"),
+
     goingGreenWithConstantine,
     work("haunted-interior", "Haunted Interior", "jpg", L),
     junkFoodPattern,
-    work("octopus-builder", "Octopus Builder"),
     work("pig-and-pumpkins", "Pig and Pumpkins", "png", L),
+    celloDog,
+
     pinkAutumnLeavesPumpkins,
 
-    celloDog,
     work("pig-in-vegetable-garden", "Pig in Vegetable Garden", "png"),
     pinkFloralPattern,
     work("submarine-coral-reef", "Submarine Coral Reef", "jpg", LS),
@@ -337,7 +347,6 @@ const childrensIllustrationPage: PortfolioCategoryPage = {
     work("battleship", "Battleship"),
     work("western", "Western"),
     work("holy-scribe", "Holy Scribe", "png", L),
-    seashellPattern,
   ],
 };
 

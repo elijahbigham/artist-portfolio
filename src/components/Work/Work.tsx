@@ -17,13 +17,11 @@ export default function Work({ work }: WorkProps) {
   const image = work.images.small ?? work.images.medium ?? work.images.large;
 
   return (
-    <Link
-      className="work"
-      to={`/works/${work.slug}`}
-      aria-label={work.title}
-    >
+    <Link className="work" to={`/works/${work.slug}`} aria-label={work.title}>
       <img src={image} alt={work.title} loading="lazy" />
-      <div className="work-title-overlay">{work.title}</div>
+      <div className="work-title-overlay">
+        <span className="work-title">{work.title}</span>
+      </div>
     </Link>
   );
 }

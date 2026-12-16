@@ -24,3 +24,6 @@
     object-position: top;
   }
 }
+.portfolio-grid:not(.portfolio-grid--hover-titles) .work .work-title {
+  display: none;
+}

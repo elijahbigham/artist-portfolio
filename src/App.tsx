@@ -23,6 +23,7 @@ function App() {
                 <PortfolioPage
                   items={page.items}
                   layout={page.layout}
+                  hoverTitles={page.hoverTitles}
                 />
               }
             />

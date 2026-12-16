@@ -20,6 +20,7 @@ export interface PortfolioCategoryPage {
   label: string;
   layout: "grid" | "masonry";
   items: PortfolioItem[];
+  hoverTitles?: boolean;
 }
 
 const work = (
@@ -103,7 +104,7 @@ const bonMarchePostcardPillow = work(
 );
 const iluma = work("iluma", "Iluma", "jpg", LMS);
 const panericaPoster = work("panerica-poster", '"Panerica" Poster', "png", LS);
-const webDevelopment = work("web-development", "Web Development", "png", S);
+//const webDevelopment = work("web-development", "Web Development", "png", S);
 const seashellPattern = work(
   "seashell-pattern",
   "Seashell Pattern",
@@ -273,7 +274,7 @@ export const graphicDesignPage: PortfolioCategoryPage = {
     patterns,
     bonMarche,
     iluma,
-    webDevelopment,
+    //webDevelopment,
     astoriaSpringfestPoster,
     starfishWine,
     britishTable,
@@ -282,37 +283,42 @@ export const graphicDesignPage: PortfolioCategoryPage = {
 };
 
 const childrensIllustrationPage: PortfolioCategoryPage = {
-  slug: "childrens-illustration",
-  label: "Children's Illustration",
+  slug: "illustration",
+  label: "Illustration",
   layout: "masonry",
+  hoverTitles: false,
   items: [
-    work("ocean-creatures-pattern", "Ocean Creatures Pattern", "jpg", LMS),
-    work("flyrod-rainbow-trout", "Rainbow Trout"),
+    work("christmas-card-2026", "Christmas Card 2026", "png", L),
+    work("central-park", "Central Park"),
+    work("king-and-lady", "King and Lady", "png", L),
     work("street", "Street Scene"),
-    work("millionaire-shortbread", "Millionaire Shortbread"),
+    work("egg-ham-and-chips", "Egg, Ham, and Chips"),
     boloCat,
-    work("star-dress", "Star Dress"),
-    work("western", "Western"),
+    work("flyrod-rainbow-trout", "Rainbow Trout"),
+    work("ocean-creatures-pattern", "Ocean Creatures Pattern", "jpg", LMS),
+    work("millionaire-shortbread", "Millionaire Shortbread"),
     work("christmas-card-2025", "Christmas Card 2025", "png"),
-    celloDog,
     work("austen-puzzle", "Austen Puzzle"),
-    work("astoria-park", "Astoria Park"),
     work("sunhead", "Sunhead", "jpg", LS),
     angel,
+    work("star-dress", "Star Dress"),
+
     littleWomen,
     work("industrial-street", "Industrial Street", "png"),
     work("ouija", "Ouija", "png"),
-    work("egg-ham-and-chips", "Egg, Ham, and Chips"),
     beetleParty,
     work("irish-stew", "Irish Stew"),
-    seashellPattern,
-    work("battleship", "Battleship"),
-    work("central-park", "Central Park"),
     christmasOrnaments,
     work("constantine", "Constantine"),
+    work("astoria-park", "Astoria Park"),
+    work("toy-robot-bookshelf", "Toy Robot Bookshelf"),
+
     coralPattern,
+    work("monks", "Monks", "png", L),
+
     colorfulFishPattern,
     flyrodCover,
+
     work("girl-and-dog-soccer", "Girl and Dog Playing Soccer", "jpg", L),
     work("girls-running", "Girls Running"),
     goingGreenWithConstantine,
@@ -321,16 +327,18 @@ const childrensIllustrationPage: PortfolioCategoryPage = {
     work("octopus-builder", "Octopus Builder"),
     work("pig-and-pumpkins", "Pig and Pumpkins", "png", L),
     pinkAutumnLeavesPumpkins,
+
+    celloDog,
     work("pig-in-vegetable-garden", "Pig in Vegetable Garden", "png"),
     pinkFloralPattern,
     work("submarine-coral-reef", "Submarine Coral Reef", "jpg", LS),
-    work("toy-robot-bookshelf", "Toy Robot Bookshelf"),
     work("underwater-diver", "Underwater Diver"),
     work("underwater-mermaid", "Underwater Mermaid", "png", L),
     work("window-display", "Window Display", "jpg", L),
-    work("monks", "Monks", "png", L),
-    work("king-and-lady", "King and Lady", "png", L),
+    work("battleship", "Battleship"),
+    work("western", "Western"),
     work("holy-scribe", "Holy Scribe", "png", L),
+    seashellPattern,
   ],
 };
 
@@ -342,7 +350,6 @@ export const fineArtsPage: PortfolioCategoryPage = {
     work("highway-vape", "Smoke Break"),
     work("pumpkin", "Pumpkin", "jpg", L),
     boloCat,
-    celloDog,
     work("tarantula", "Tarantula", "png"),
     angel,
     work("self-portrait-kitchen", "Self Portrait, Kitchen"),

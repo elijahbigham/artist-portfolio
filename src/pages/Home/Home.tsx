@@ -1,11 +1,14 @@
 import "./Home.scss";
 import PortfolioPage from "../../components/PortfolioPage/PortfolioPage";
-import { fineArtsPage } from "../../worksData";
+import { graphicDesignPage } from "../../worksData";
 
 export default function HomePage() {
   return (
     <>
-      <PortfolioPage items={fineArtsPage.items} layout={fineArtsPage.layout} />
+      <PortfolioPage
+        items={graphicDesignPage.items}
+        layout={graphicDesignPage.layout}
+      />
     </>
   );
 }

@@ -262,7 +262,7 @@ const bookCovers: Project = {
     flyrodCover.images?.large ||
     "",
 };
-const graphicDesignPage: PortfolioCategoryPage = {
+export const graphicDesignPage: PortfolioCategoryPage = {
   slug: "graphic-design",
   label: "Graphic Design",
   layout: "grid",

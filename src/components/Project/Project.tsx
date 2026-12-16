@@ -9,7 +9,12 @@ export default function Project({ project }: { project: Project }) {
       to={`/projects/${project.slug}`}
       aria-label={`${project.title} ${project ? "- " + project.title : ""}`}
     >
-      <img src={project.cover} alt={project.title} loading="lazy" />
+      <img
+        src={project.cover}
+        alt={project.title}
+        loading="lazy"
+        style={{ objectPosition: project.coverPosition || "top" }}
+      />
       <div className="project-title-overlay">{project && project.title}</div>
     </Link>
   );

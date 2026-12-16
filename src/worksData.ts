@@ -5,6 +5,7 @@ export interface Project {
   title: string;
   works: Work[];
   cover: string;
+  coverPosition?: string;
 }
 
 export interface Work {
@@ -196,6 +197,7 @@ const filmPosters: Project = {
     lightstreetPoster.images?.medium ||
     lightstreetPoster.images?.large ||
     "",
+  coverPosition: "center",
 };
 const patterns: Project = {
   slug: "patterns",
@@ -273,13 +275,13 @@ export const graphicDesignPage: PortfolioCategoryPage = {
     bookCovers,
     bread,
     patterns,
-    bonMarche,
-    iluma,
     //webDevelopment,
     astoriaSpringfestPoster,
     starfishWine,
     britishTable,
     irelandMap,
+    bonMarche,
+    iluma,
   ],
 };
 
@@ -364,7 +366,7 @@ export const fineArtsPage: PortfolioCategoryPage = {
 export const portfolioPages: PortfolioCategoryPage[] = [
   graphicDesignPage,
   childrensIllustrationPage,
-  fineArtsPage,
+  //fineArtsPage,
 ];
 
 export const projects = [

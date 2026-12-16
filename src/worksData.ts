@@ -54,7 +54,7 @@ const breadTestimonial = work(
   "jpg",
   LMS,
 );
-const beetleParty = work("beetle-party", "Beetle Party", "png", LS);
+const beetleParty = work("beetle-party", "Beetle Party", "png", L);
 const allIsWellPoster = work(
   "all-is-well-poster",
   '"All is Well" Poster',
@@ -145,8 +145,8 @@ const junkFoodPattern = work(
 const pinkFloralPattern = work(
   "pink-floral-pattern",
   "Pink Floral Pattern",
-  "jpg",
-  LMS,
+  "png",
+  L,
 );
 const littleWomen = work("little-women", "Little Women", "jpg", LS);
 const pinkAutumnLeavesPumpkins = work(
@@ -210,9 +210,9 @@ const patterns: Project = {
     pinkFloralPattern,
   ],
   cover:
-    beetleParty.images?.small ||
-    beetleParty.images?.medium ||
-    beetleParty.images?.large ||
+    pinkFloralPattern.images?.small ||
+    pinkFloralPattern.images?.medium ||
+    pinkFloralPattern.images?.large ||
     "",
 };
 const bread: Project = {

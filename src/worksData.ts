@@ -182,10 +182,10 @@ const filmPosters: Project = {
   slug: "film-posters",
   title: "Film Posters",
   works: [
+    lightstreetPoster,
     octopusPoster,
     allIsWellPoster,
     allIsWellPosterAlt,
-    lightstreetPoster,
     noPetsPoster,
     panericaPoster,
     yaztzeePoster,
